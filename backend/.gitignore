@@ -1,0 +1,5 @@
+.env
+serviceAccountKey.json
+config/serviceAccountKey.json
+node_modules/
+data/local-store.json

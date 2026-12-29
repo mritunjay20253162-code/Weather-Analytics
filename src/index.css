@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens
+ * ------------
+ * Colors are stored as space-separated RGB channels so Tailwind can apply
+ * opacity (e.g. `bg-slate-900/70`). tailwind.config.js maps utility classes
+ * such as `bg-slate-900` to these variables.
+ *
+ *   Dark  (.dark on <html>)  -> the original look of the app.
+ *   Light (default)          -> the slate scale is inverted, and the accent
+ *                               text shades are darkened for contrast.
+ *
+ * The `dark` class is toggled by ThemeProvider (src/context/ThemeContext.jsx)
+ * and set before first paint by an inline script in index.html.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --slate-50: 2 6 23;
+    --slate-100: 15 23 42;
+    --slate-200: 30 41 59;
+    --slate-300: 51 65 85;
+    --slate-400: 71 85 105;
+    --slate-500: 100 116 139;
+    --slate-600: 148 163 184;
+    --slate-700: 203 213 225;
+    --slate-800: 226 232 240;
+    --slate-900: 255 255 255;
+    --slate-950: 248 250 252;
+    --sky-300: 7 89 133;
+    --sky-400: 3 105 161;
+    --emerald-300: 6 95 70;
+    --emerald-400: 4 120 87;
+    --amber-200: 120 53 15;
+    --amber-300: 146 64 14;
+    --amber-400: 180 83 9;
+    --rose-100: 136 19 55;
+    --rose-200: 159 18 57;
+    --rose-300: 190 18 60;
+    --rose-400: 190 18 60;
+    --purple-300: 107 33 168;
+    --purple-400: 126 34 206;
+    --indigo-300: 55 48 163;
+    --indigo-400: 67 56 202;
+    --fuchsia-300: 134 25 143;
+    --fuchsia-400: 162 28 175;
+    --teal-300: 17 94 89;
+    --teal-400: 15 118 110;
+    --heading: 15 23 42;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
+    --sky-300: 125 211 252;
+    --sky-400: 56 189 248;
+    --emerald-300: 110 231 183;
+    --emerald-400: 52 211 153;
+    --amber-200: 253 230 138;
+    --amber-300: 252 211 77;
+    --amber-400: 251 191 36;
+    --rose-100: 255 228 230;
+    --rose-200: 254 205 211;
+    --rose-300: 253 164 175;
+    --rose-400: 251 113 133;
+    --purple-300: 216 180 254;
+    --purple-400: 192 132 252;
+    --indigo-300: 165 180 252;
+    --indigo-400: 129 140 248;
+    --fuchsia-300: 240 171 252;
+    --fuchsia-400: 232 121 249;
+    --teal-300: 94 234 212;
+    --teal-400: 45 212 191;
+    --heading: 255 255 255;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Smooth cross-fade, applied only for a moment while the theme is being
+   switched (ThemeProvider adds/removes `theme-switching`). Scoping it this way
+   keeps the app's own hover/transition utilities untouched the rest of the time. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease,
+      fill 200ms ease, stroke 200ms ease !important;
+  }
+}
